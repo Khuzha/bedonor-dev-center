@@ -1,29 +1,159 @@
 {
   "sessionId": "4a92eb8c-1920-4e7c-a60b-e98fc222413c",
-  "status": "asking",
-  "current": {
-    "type": "question",
-    "id": "folder-scheme",
-    "title": "How should the backend be organised once it has bounded contexts?",
-    "body": "Today `src/` is layer-first and flat by aggregate: `domain/user`, `application/usecases`, `infrastructure/...`. There is no bounded-context level. This task has to add one and set the folder scheme that ENG-16 (typed errors), ENG-17 (Unit of Work), ENG-20 (hashing port) and every later slice build on.\n\nOptions:\n- **Context-first modular monolith.** `src/<context>/{domain,application,infrastructure}`, plus `src/shared/` for the base types, the identifier factory, the Unit of Work and the config. The Dependency Rule applies inside each context. Contexts talk through each other's public API or domain events and never import each other's internals. Each context has its own Nest module, so it can be split into a service later.\n- **Layer-first with context subfolders.** Keep `domain/`, `application/` and `infrastructure/` at the top and add `<context>/` inside each. This is the smallest change from today. Context boundaries are weak, because one context's code is spread across three trees and nothing stops cross-imports.\n- **Separate deployables per context.** Microservices or Nest monorepo apps from day one. This is heavy for a solo team and a pilot.\n\nI recommend the first option. I would add ESLint boundary rules so the import restrictions are enforced, since backend/CLAUDE.md says no tool enforces them today.",
-    "options": [
-      {
-        "label": "Context-first modular monolith (Recommended)",
-        "description": "src/<context>/{domain,application,infrastructure} plus src/shared; Nest module per context; boundaries enforced by lint",
-        "recommended": true
+  "status": "confirmed",
+  "current": null,
+  "summary": "- Folder scheme: layer-first with a context subfolder in each layer (`domain/<context>/`, `application/<context>/`, and `infrastructure/.../<context>/`). This is your choice, over the context-first modular monolith I had recommended. Its weaker boundaries are offset by the lint enforcement below.\n- Bounded-context map (starting point, refined per context when its PRDs are grilled): identity-access (ACC, SAF, PRV sessions), donor (DPR, ELG, LCY, GAM, DNR), centre-network (HOS, ONB, SCH, STK, DRV), request-response (REQ, RSP, MOD, OUT), appointment (APT), clinical-screening (DEF, lab, haemovigilance), eligibility-rules (RUL), communication (NTF, BOT, LOC content). The shared kernel holds SHD reference data, audit and consent (PRV), the base types, the identifier factory and the Unit of Work, with no business behaviour. The docs' area codes are not contexts. A new aggregate that fits none of these is raised with you.\n- Cross-context rules: contexts reference each other by identifier only. They call each other through caller-owned ports, implemented by the other context's adapter and exposed through a `<context>.public.ts` entry (not a barrel). They react to each other through domain events with eventual consistency (outbox, ENG-18). Lint enforces this with eslint boundaries rules: layer direction, plus no cross-context imports except the shared kernel and public entries.\n- Persistence: a single `schema.prisma` grouped and commented by context, with one migration history and context-prefixed table names (e.g. `identity_users`). Cross-context foreign keys are not allowed (id-only references). One Nest module per context.\n- Read side: light CQRS per context. Commands go through aggregates and repositories. Queries live in `application/<context>/queries/` as `<verb>-<noun>.query.ts` and use application-defined read ports. These are implemented in infrastructure and return plain read DTOs, never aggregates. A cross-context view is built by the context that owns the screen, joining on ids in infrastructure.\n- Plan changes: add a new horizontal task right after ENG-02, 'Apply context folder scheme: move `user` into identity-access, add boundary lint, update backend/CLAUDE.md'. ENG-16, ENG-17 and ENG-20 will depend on it. This goes through Jira and `tools/plan/` (JSON plus `docs/implementation-plan.md`).\n- Deliverables for BEDONOR-3: an ADR `docs/architecture/adr-002-bounded-contexts-and-backend-folder-scheme.md` recording these decisions, and a Jira comment summarising them and linking the ADR. No code in this task.",
+  "history": [
+    {
+      "question": {
+        "type": "question",
+        "id": "folder-scheme",
+        "title": "How should the backend be organised once it has bounded contexts?",
+        "body": "Today `src/` is layer-first and flat by aggregate: `domain/user`, `application/usecases`, `infrastructure/...`. There is no bounded-context level. This task has to add one and set the folder scheme that ENG-16 (typed errors), ENG-17 (Unit of Work), ENG-20 (hashing port) and every later slice build on.\n\nOptions:\n- **Context-first modular monolith.** `src/<context>/{domain,application,infrastructure}`, plus `src/shared/` for the base types, the identifier factory, the Unit of Work and the config. The Dependency Rule applies inside each context. Contexts talk through each other's public API or domain events and never import each other's internals. Each context has its own Nest module, so it can be split into a service later.\n- **Layer-first with context subfolders.** Keep `domain/`, `application/` and `infrastructure/` at the top and add `<context>/` inside each. This is the smallest change from today. Context boundaries are weak, because one context's code is spread across three trees and nothing stops cross-imports.\n- **Separate deployables per context.** Microservices or Nest monorepo apps from day one. This is heavy for a solo team and a pilot.\n\nI recommend the first option. I would add ESLint boundary rules so the import restrictions are enforced, since backend/CLAUDE.md says no tool enforces them today.",
+        "options": [
+          {
+            "label": "Context-first modular monolith (Recommended)",
+            "description": "src/<context>/{domain,application,infrastructure} plus src/shared; Nest module per context; boundaries enforced by lint",
+            "recommended": true
+          },
+          {
+            "label": "Layer-first with context subfolders",
+            "description": "Keep the current layer trees and add <context>/ inside each; smallest migration, weakest boundaries"
+          },
+          {
+            "label": "Separate deployables per context",
+            "description": "Microservices or Nest monorepo apps from the start; highest cost, premature for the pilot"
+          }
+        ],
+        "allowOther": true
       },
-      {
-        "label": "Layer-first with context subfolders",
-        "description": "Keep the current layer trees and add <context>/ inside each; smallest migration, weakest boundaries"
+      "answer": "Layer-first with context subfolders"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "context-map",
+        "title": "Which bounded contexts should the backend start with?",
+        "body": "You chose layer-first with context subfolders, so each layer gets `<context>/` folders, for example `domain/identity/`, `application/identity/` and `infrastructure/.../identity/`. The 36 PRD feature areas are not contexts, so I grouped them by language and by who owns the invariants.\n\nProposed map (8 contexts plus a shared kernel):\n- **identity-access**: ACC, SAF, and the sessions part of PRV (users, credentials, roles, abuse prevention).\n- **donor**: DPR, ELG, LCY, GAM, DNR (donor profile, eligibility state, donation history, recognition).\n- **centre-network**: HOS, ONB, SCH, STK, DRV (hospitals, blood centres, staff, schedule and capacity, stock, drives).\n- **request-response**: REQ, RSP, MOD, OUT (blood requests, donor responses, moderation, replacement cases, outreach).\n- **appointment**: APT (booking, walk-in intent, visit loop).\n- **clinical-screening**: DEF and the laboratory and haemovigilance parts (deferrals, lab results, adverse events).\n- **eligibility-rules**: RUL (a configurable rules engine, with parameters from `01-domain-rules`).\n- **communication**: NTF, BOT and the LOC content (notifications, messaging, bot channels, localization).\n- **shared kernel**: reference data (SHD), audit and consent (PRV), the identifier factory, and the Unit of Work. It contains no business behaviour.\n\nThe map is a starting point. A context can be split later, when its PRDs are grilled. Per the CLAUDE.md rule, a new aggregate that fits none of these is raised with you.",
+        "options": [
+          {
+            "label": "Accept this map (Recommended)",
+            "description": "8 contexts plus a shared kernel; refine per context when its PRDs are grilled",
+            "recommended": true
+          },
+          {
+            "label": "Coarser: 4 contexts",
+            "description": "identity, donor-and-clinical, centre-and-requests, communication; fewer boundaries to police but bigger ones"
+          },
+          {
+            "label": "Finer: one context per PRD area",
+            "description": "Closest to the docs, but the docs say their area codes are not contexts, and the many boundaries would need many cross-context calls"
+          }
+        ],
+        "allowOther": true
       },
-      {
-        "label": "Separate deployables per context",
-        "description": "Microservices or Nest monorepo apps from the start; highest cost, premature for the pilot"
-      }
-    ],
-    "allowOther": true
-  },
-  "summary": null,
-  "history": [],
+      "answer": "Accept this map (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "cross-context",
+        "title": "How should contexts talk to each other, and how strictly do we enforce the boundary?",
+        "body": "With layer-first folders, nothing stops `application/donor` from importing `domain/request-response` internals. Two things need deciding.\n\n1. **Cross-context communication.** The options are:\n - Synchronous calls through a small public port. The caller defines an interface in its own application layer, and the other context's infrastructure adapter implements it. Cross-context events go through the outbox in ENG-18.\n - Direct imports of another context's repository or aggregate. This is simplest, but it couples the contexts.\n2. **Enforcement.** backend/CLAUDE.md says no tool enforces the Dependency Rule today. I would add `eslint-plugin-boundaries` (or `import/no-restricted-paths`) rules with two checks: layer direction, and no cross-context imports except `shared/` and the other context's `public` entry (an `index`-style file or port). This conflicts with the current 'no barrel files' convention, so the public entry would be a named `<context>.public.ts` file, not a barrel.\n\nMy recommendation: contexts reference each other by identifier only (Vernon rule 3). They call each other through ports defined by the caller, and they react to each other through domain events, with eventual consistency (ENG-18). Lint enforces all of this.",
+        "options": [
+          {
+            "label": "Ports + events + lint-enforced boundaries (Recommended)",
+            "description": "Caller-owned ports, id-only references, events via outbox, eslint boundaries rules; new <context>.public.ts convention",
+            "recommended": true
+          },
+          {
+            "label": "Ports + events by convention only",
+            "description": "Same design but no lint enforcement; relies on review and CLAUDE.md"
+          },
+          {
+            "label": "Allow direct cross-context imports of domain types",
+            "description": "Faster to write, but contexts become coupled and later splitting is costly"
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Ports + events + lint-enforced boundaries (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "migration-persistence",
+        "title": "What happens to the existing `user` slice, and how should Prisma schema and DI modules be split by context?",
+        "body": "Two things follow from the layer-first choice.\n\n1. **The `user` slice.** It is the reference implementation, and today it is flat: `domain/user`, `application/usecases/*-user.usecase.ts`, and so on. It would be moved into the `identity-access` context, so the paths become `domain/identity-access/user/...`, `application/identity-access/...` and so on. This is a pure move with no behaviour change, done as a separate chore task before or alongside ENG-16.\n2. **Persistence and wiring.** The options are:\n - One `schema.prisma` and one migrations history, with models grouped and commented by context, and table names prefixed by context (for example `identity_users`). One Nest module per context under `framework/di/modules/<context>/`. This is simplest, and cross-context foreign keys stay possible, but I would forbid them in favour of id-only references.\n - Prisma multi-file schema (`prismaSchemaFolder`) with one `.prisma` file per context and a single migration history. This gives clearer ownership and smaller diffs.\n - A separate Postgres schema per context. This is the strongest isolation, but it adds migration complexity.\n\nMy recommendation: move `user` into `identity-access`, then use Prisma's multi-file schema with one file per context, one migration history, and prefixed table names. Cross-context foreign keys are not allowed.",
+        "options": [
+          {
+            "label": "Move user to identity-access; multi-file Prisma schema per context (Recommended)",
+            "description": "Pure-move chore task; one .prisma per context, one migration history, prefixed tables, no cross-context FKs",
+            "recommended": true
+          },
+          {
+            "label": "Move user; single schema.prisma grouped by context",
+            "description": "Simplest tooling; ownership shown only by comments and table prefixes"
+          },
+          {
+            "label": "Move user; separate Postgres schema per context",
+            "description": "Strongest isolation, more migration and tooling complexity"
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Move user; single schema.prisma grouped by context"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "read-side",
+        "title": "How should the backend handle queries, lists and cross-context read views?",
+        "body": "backend/CLAUDE.md says there is no query-side pattern yet and that one should be proposed to you before it is added. This task fixes where read code lives in the folder scheme. PRDs will need lists, search and dashboards that span contexts, such as the centre desk, donor home and admin views.\n\nOptions:\n- **Light CQRS inside each context.** Commands go through aggregates and repositories as today. Queries are separate `<verb>-<noun>.query.ts` classes in `application/<context>/queries/`. They use a read port defined by the application layer, implemented in infrastructure with Prisma and returning plain read DTOs, never aggregates. Cross-context views are built in the query port of the context that owns the screen, by joining on ids in infrastructure.\n- **Aggregates as read models.** Repositories get more `find*` methods and everything loads aggregates. This is the anti-pattern the CLAUDE.md warns about.\n- **Decide later.** Reserve the folder, but leave the pattern to the first slice that needs a list.\n\nI recommend the first option. The folders are `application/<context>/{usecases,queries}`, and the ADR records read ports as the rule.",
+        "options": [
+          {
+            "label": "Light CQRS per context (Recommended)",
+            "description": "Queries in application/<context>/queries, read ports return plain DTOs, cross-context views joined in infrastructure by the owning screen's context",
+            "recommended": true
+          },
+          {
+            "label": "Decide later",
+            "description": "Reserve the queries folder only; pattern set by the first slice that needs a list"
+          },
+          {
+            "label": "Aggregates as read models",
+            "description": "Fewest new concepts but contradicts the DDD rules in backend/CLAUDE.md"
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Light CQRS per context (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "migration-task",
+        "title": "Where does the move of the existing `user` slice into the new folder scheme happen?",
+        "body": "This task is a decision and produces an ADR, not code. The move of `user` into `identity-access`, the lint boundary rules and the updated backend/CLAUDE.md all need a home. Per CLAUDE.md, changing the plan's shape goes through Jira and `tools/plan/`, so the JSON and `docs/implementation-plan.md` stay in step.\n\nOptions:\n- **Add one new horizontal task right after ENG-02**, 'Apply context folder scheme: move user to identity-access, add boundary lint, update CLAUDE.md', with ENG-16, ENG-17 and ENG-20 depending on it. These three tasks currently depend on ENG-02 and would otherwise build on the old layout.\n- **Fold the move into ENG-16**, the typed-errors task. This avoids a new task but mixes a pure move with behaviour change, which makes review harder.\n- **Do the move now as part of BEDONOR-3.** This breaks the 'decision tasks produce an ADR, not code' rule.\n\nI recommend the first option, a separate move task.",
+        "options": [
+          {
+            "label": "New task after ENG-02; ENG-16/17/20 depend on it (Recommended)",
+            "description": "Pure move + lint + CLAUDE.md in its own reviewable task; update tools/plan and Jira",
+            "recommended": true
+          },
+          {
+            "label": "Fold into ENG-16",
+            "description": "No new task, but mixes refactor and behaviour change"
+          },
+          {
+            "label": "Do it inside BEDONOR-3",
+            "description": "Fastest, but a decision task would ship code"
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "New task after ENG-02; ENG-16/17/20 depend on it (Recommended)"
+    }
+  ],
   "error": null
 }

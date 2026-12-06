@@ -1,5 +1,6 @@
 'use client';
 
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -14,6 +15,8 @@ import NextLink from 'next/link';
 import { useState } from 'react';
 
 import type { TaskDetail } from '../../lib/detail';
+import { nextTab, TABS } from '../../lib/tabs';
+import type { TabName } from '../../lib/tabs';
 import { tokens } from '../../theme';
 import { StatusChip } from '../StatusChip';
 import { BriefTab } from './BriefTab';
@@ -24,14 +27,23 @@ import { RunTab } from './RunTab';
 import { TestsTab } from './TestsTab';
 import { useDetail } from './useDetail';
 
-const TABS = ['Brief', 'Grill', 'Design', 'Contracts', 'Tests', 'Run'] as const;
-
 export function TaskView({ initial }: { initial: TaskDetail }) {
   const api = useDetail(initial);
   const { detail } = api;
   const { task } = detail;
-  const [tab, setTab] = useState(0);
+  const [tab, setTab] = useState<TabName>('Brief');
   const [error, setError] = useState<string | null>(null);
+  const next = nextTab(tab, {
+    design: !!detail.design,
+    contracts: !!(detail.contracts || detail.openapi),
+    snapshots: detail.snapshots.length > 0,
+  });
+  // Brief is read-only, so it can always advance; the grill only once its decisions are confirmed.
+  const canAdvance = tab !== 'Grill' || detail.grill.status === 'confirmed';
+  const goTo = (t: TabName): void => {
+    setTab(t);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const preparing = detail.runs[0]?.status === 'running' && detail.runs[0].phase === 'prepare';
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
@@ -51,15 +63,22 @@ export function TaskView({ initial }: { initial: TaskDetail }) {
         </Stack>
         {error && <Alert severity="error" sx={{ mt: 2 }}>{error}</Alert>}
       </Box>
-      <Tabs value={tab} onChange={(_e, v: number) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ borderBottom: `2px solid ${tokens.ink}`, mb: 3 }} aria-label="Task sections">
-        {TABS.map((t) => <Tab key={t} label={t} />)}
+      <Tabs value={tab} onChange={(_e, v: TabName) => setTab(v)} variant="scrollable" scrollButtons="auto" sx={{ borderBottom: `2px solid ${tokens.ink}`, mb: 3 }} aria-label="Task sections">
+        {TABS.map((t) => <Tab key={t} value={t} label={t} />)}
       </Tabs>
-      {tab === 0 && <BriefTab detail={detail} />}
-      {tab === 1 && <GrillTab api={api} />}
-      {tab === 2 && <DesignTab html={detail.design} />}
-      {tab === 3 && <ContractsTab detail={detail} />}
-      {tab === 4 && <TestsTab snapshots={detail.snapshots} />}
-      {tab === 5 && <RunTab api={api} />}
+      {tab === 'Brief' && <BriefTab detail={detail} />}
+      {tab === 'Grill' && <GrillTab api={api} />}
+      {tab === 'Design' && <DesignTab html={detail.design} />}
+      {tab === 'Contracts' && <ContractsTab detail={detail} />}
+      {tab === 'Tests' && <TestsTab snapshots={detail.snapshots} />}
+      {tab === 'Run' && <RunTab api={api} />}
+      {next && canAdvance && (
+        <Box sx={{ mt: 4, pt: 2, borderTop: `1px dashed ${tokens.rule}`, display: 'flex', justifyContent: 'flex-end' }}>
+          <Button variant="contained" endIcon={<ArrowForwardIcon />} onClick={() => goTo(next)}>
+            Next: {next}
+          </Button>
+        </Box>
+      )}
     </Container>
   );
 }

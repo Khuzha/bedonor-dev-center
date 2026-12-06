@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T14:28:50.427Z",
+  "syncedAt": "2026-12-06T15:14:49.880Z",
   "tasks": {
     "BEDONOR-2": {
       "status": "Done",
@@ -11,8 +11,8 @@
       ]
     },
     "BEDONOR-3": {
-      "status": "Backlog",
-      "statusCategory": "new",
+      "status": "Done",
+      "statusCategory": "done",
       "rank": "000001",
       "labels": [
         "backend",
@@ -20,8 +20,8 @@
       ]
     },
     "BEDONOR-40": {
-      "status": "Backlog",
-      "statusCategory": "new",
+      "status": "Done",
+      "statusCategory": "done",
       "rank": "000002",
       "labels": [
         "admin-web",

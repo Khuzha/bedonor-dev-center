@@ -1,0 +1,279 @@
+{
+  "sessionId": "87afd8df-2b6b-4dfe-b2e2-7c3552a4f38f",
+  "status": "confirmed",
+  "current": null,
+  "summary": "- App split: four independent frontend apps, each its own private repo and submodule tracking main: `web` (donor and recipient portal), `mini-app` (Telegram mini app, new repo), `centre-web` (Blood Center Portal, new repo) and `admin-web` (Admin Portal). This replaces the earlier 'three apps' answer, because the mini app was later chosen as a separate repo.\n- Framework: React + Vite SPA in all four apps, TypeScript. No SSR for now. Public SEO pages can be added later as a static or SSR piece if needed.\n- Code sharing: none. Each app owns its code (no shared packages, no workspaces). The accepted cost is duplication and drift risk. The mitigation is that each app generates its API client and types from the backend OpenAPI spec.\n- UI: MUI in all three portals and the mini app. The design rules still apply: custom theme and tokens, with no default MUI look. Watch the donor and mini-app bundle size against the JS budget.\n- Data, routing and i18n: React Router, TanStack Query for server state (URL params for filter and tab state), react-i18next for uz, ru and en, and an OpenAPI-generated client in each app.\n- Mini app scope: focused donor subset only. That is Telegram sign-in (initData), eligibility, find a centre, book a donation, respond to urgent requests, and notifications. Heavier flows link out to web. It has its own Telegram shell: back and main buttons, theme sync.\n- Session: JWT bearer tokens carried in httpOnly cookies. CSRF protection is required. The mini app signs in from Telegram initData to obtain the same kind of session. Detailed auth flow stays with the ACC PRDs and backend auth design.\n- Hosting shape: each app proxies `/api` to the backend, so every app is same-origin with its API and no CORS or third-party cookies are needed. Provider and proxy tooling are left to the infra decision. Open risk to verify in the mini app: cookie handling in Telegram WebViews, especially iOS.\n- Quality baseline for all four repos: Vitest + Testing Library + MSW (mocked from OpenAPI), Playwright E2E with axe accessibility checks across the 320/768/1024/1440 breakpoints, ESLint, Prettier and tsc in CI, and an 80% coverage gate.\n- Follow-ups to record: ADR for this decision (docs/architecture/adr-NNN-frontend-stack-and-app-split.md); update the root CLAUDE.md layout and submodule table to add `centre-web/` and `mini-app/`; create the two repos and submodules; check whether the plan JSON and Jira need scaffold tasks for them; note the OpenAPI-spec dependency on the backend.",
+  "history": [
+    {
+      "question": {
+        "type": "question",
+        "id": "app-split",
+        "title": "How should the frontends be split into deployable apps?",
+        "body": "The task names four surfaces: donor web, centre web, admin web and the Telegram mini app. The repo already has `web/` (donor and recipient portal) and `admin-web/` (admin portal) as separate submodules. The Blood Center Portal has no home yet, and the mini app is undecided. The split decides how many repos, builds and deploys we maintain, and how much UI code can be shared.",
+        "options": [
+          {
+            "label": "Three apps: web (donor + mini app), centre-web, admin-web (Recommended)",
+            "description": "The mini app is the donor UI in a Telegram-aware shell, so it shares routes and components with web. The centre portal gets its own app with a different audience, auth and release cadence. That means one new submodule, `centre-web`.",
+            "recommended": true
+          },
+          {
+            "label": "Two apps: web (donor + mini app) and admin-web (centre portal inside it as a role area)",
+            "description": "Fewest repos. But centre staff and platform admins share one bundle, and the two portals' access rules are harder to separate."
+          },
+          {
+            "label": "Four separate apps, one per surface",
+            "description": "Cleanest isolation, but the mini app duplicates the donor UI and every shared change lands twice."
+          },
+          {
+            "label": "Single multi-portal app with role-based areas",
+            "description": "One repo and one deploy. The donor bundle then carries staff and admin code, which hurts mobile performance and widens the attack surface."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Three apps: web (donor + mini app), centre-web, admin-web (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "framework",
+        "title": "Which frontend framework and rendering model should the apps use?",
+        "body": "This is the main tech choice in the task. Constraints: donors in Uzbekistan are mostly on mid-range phones with variable connectivity, so the donor app needs a fast first load. The donor app also runs inside Telegram's WebView as a mini app. The centre and admin apps are authenticated, data-heavy tools where SEO doesn't matter. The backend is NestJS with TypeScript, so a TypeScript frontend lets us share API types. Rules in `~/.claude/rules/web` set a donor-app JS budget of under 300kb gzipped.",
+        "options": [
+          {
+            "label": "React + Vite SPA for all three apps, shared TypeScript packages via the API contract (Recommended)",
+            "description": "One stack across three repos. Vite builds are fast and light, and Telegram's mini-app SDK is plain JS and works well with a SPA. The portals are behind login, so SSR adds little. The public pages (landing, donor info) can be added later as a static or SSR piece if SEO needs it.",
+            "recommended": true
+          },
+          {
+            "label": "Next.js (React) for web, Vite SPA for centre-web and admin-web",
+            "description": "Gives SSR and SEO for the public donor site. But it adds a Node server to deploy, and SSR inside the Telegram WebView gains little."
+          },
+          {
+            "label": "Next.js for all three apps",
+            "description": "Maximum uniformity and SSR everywhere. Heaviest to host and the least value for the staff and admin tools."
+          },
+          {
+            "label": "Vue/Nuxt or SvelteKit",
+            "description": "Smaller bundles and good developer experience, but a smaller hiring pool locally and weaker ecosystem for admin tables, forms and Telegram tooling."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "React + Vite SPA for all three apps, shared TypeScript packages via the API contract (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "shared-code",
+        "title": "How should the three apps share code (API client, types, UI components)?",
+        "body": "CLAUDE.md says each app is an independent repo and forbids npm workspaces or Turborepo at the root. So shared code can't live in a monorepo package. The apps need the same API types and client, the same design tokens, and in places the same UI components, for example web and the mini app, which are one app. The options below differ in how much we share and how much coupling we accept.",
+        "options": [
+          {
+            "label": "Generate API client and types from the backend OpenAPI spec in each app; no shared UI package yet (Recommended)",
+            "description": "Keeps repos independent, as ADR-001 requires. Each app runs a codegen step against the backend's OpenAPI document, so types stay in sync with no published package. Design tokens are copied as a small CSS file. We add a shared UI package later only if duplication really hurts.",
+            "recommended": true
+          },
+          {
+            "label": "Publish a private `@bedonor/ui` and `@bedonor/api` package to GitHub Packages",
+            "description": "True reuse of components and the client, with versioning. But it adds a release pipeline and version-bump work across repos before the first screen exists."
+          },
+          {
+            "label": "Git submodule `shared/` consumed by all three apps",
+            "description": "No registry needed, but nested submodules are awkward, and the root CLAUDE.md already treats submodule bumps as manual chores."
+          },
+          {
+            "label": "No sharing; each app owns its code",
+            "description": "Simplest, but API types drift and every fix is made three times."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "No sharing; each app owns its code"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "ui-kit",
+        "title": "Which styling and component approach should each app use?",
+        "body": "No code is shared between the apps, so each one picks its own UI foundation, and consistency comes from convention. The decision should limit drift. Donor web and the mini app need a mobile-first, light, branded UI (Uzbek, Russian and English, so text length varies). Centre and admin need dense tables, filters and forms. Your design rules also rule out unmodified library defaults.",
+        "options": [
+          {
+            "label": "Tailwind CSS + Radix/shadcn-style headless primitives, copied into each app, with the same token file (Recommended)",
+            "description": "Accessible headless behaviour with fully custom visuals, so no library-default look. Components are copied source, so they fit the no-sharing rule. The same `tokens.css` is copied to each repo. Works for both the mobile donor UI and dense staff tables.",
+            "recommended": true
+          },
+          {
+            "label": "Ant Design for centre-web and admin-web, Tailwind + Radix for web",
+            "description": "Fastest for admin tables and forms, but it gives two design systems and a heavy default look in the staff apps."
+          },
+          {
+            "label": "MUI in all three apps",
+            "description": "Mature and complete, but heavier bundles and a strong default look to override, which is a risk for the donor app's size budget."
+          },
+          {
+            "label": "Plain CSS modules, no utility framework or kit",
+            "description": "Full control and the smallest bundles, but we rebuild accessible dialogs, selects and tables ourselves."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "MUI in all three apps"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "data-routing",
+        "title": "Which data-fetching, routing and i18n stack should the apps use?",
+        "body": "With React + Vite SPA, MUI and no shared packages, each app also needs the same stack for server state, routing and translation, so the three repos stay familiar. Languages needed are Uzbek (Latin, possibly Cyrillic), Russian and English. Server state is separate from client state, per your web patterns rules.",
+        "options": [
+          {
+            "label": "React Router + TanStack Query + react-i18next, with a client generated from OpenAPI in each app (Recommended)",
+            "description": "Standard, well-documented choices. TanStack Query gives caching and stale-while-revalidate for server state, and URL search params carry filter and tab state. react-i18next handles pluralisation for uz/ru/en. The OpenAPI generator keeps types in line with the backend despite no shared package.",
+            "recommended": true
+          },
+          {
+            "label": "TanStack Router + TanStack Query + Lingui",
+            "description": "Type-safe routes and compile-time message extraction. Newer, with a smaller pool of examples and people who know it."
+          },
+          {
+            "label": "React Router + Redux Toolkit (RTK Query) + react-i18next",
+            "description": "Single store for server and client state. More boilerplate, and it blurs the server-state and client-state split."
+          },
+          {
+            "label": "Hand-written fetch client and context state",
+            "description": "No dependencies, but we reimplement caching, retries and invalidation."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "React Router + TanStack Query + react-i18next, with a client generated from OpenAPI in each app (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "miniapp-mode",
+        "title": "How should the Telegram mini app relate to the donor web app at runtime?",
+        "body": "You chose web to cover both the donor portal and the mini app. Inside Telegram the app launches in a WebView with its own auth (signed `initData`), a native back button and main button, and theme colours. In a normal browser it uses the regular login. We need to settle whether this is one build or two, because it affects the bundle, routing and auth flow.",
+        "options": [
+          {
+            "label": "One build; detect Telegram at runtime and switch auth and chrome via an adapter (Recommended)",
+            "description": "Single deploy and a single codebase. At start, `window.Telegram.WebApp` is detected. If present, auth uses initData and Telegram back and main buttons replace the app's own. Otherwise the normal login and navigation are used. Telegram SDK is loaded only when needed.",
+            "recommended": true
+          },
+          {
+            "label": "Two builds from the same repo (browser entry and mini-app entry)",
+            "description": "Each bundle carries only its own shell and auth, so slightly smaller. But two deploys and two entry points to keep in step."
+          },
+          {
+            "label": "Mini app as a separate fifth repo",
+            "description": "Full isolation, but duplicates the donor UI, which the three-app split was meant to avoid."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Mini app as a separate fifth repo"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "miniapp-scope",
+        "title": "What should the separate mini-app repo contain, given that no code is shared with web?",
+        "body": "This makes four frontend apps: web, mini-app, centre-web and admin-web. Since nothing is shared, the mini app re-implements any donor screen it offers. Its scope decides how big that duplication is. The same stack applies (React + Vite, MUI, React Router, TanStack Query, react-i18next, OpenAPI client). It also has a Telegram-specific shell: initData auth, native back and main buttons, and theme sync.",
+        "options": [
+          {
+            "label": "Focused donor subset: sign-in via Telegram, eligibility, find a centre, book a donation, respond to urgent requests, notifications (Recommended)",
+            "description": "Covers the quick actions that suit Telegram. Anything heavier (full profile, history, recipient request creation) links out to the web app. This keeps the duplication small.",
+            "recommended": true
+          },
+          {
+            "label": "Full donor and recipient parity with web",
+            "description": "Best experience inside Telegram, but every donor feature is built and maintained twice."
+          },
+          {
+            "label": "Thin shell that opens the web app in the Telegram browser",
+            "description": "Almost no duplication, but there is no native feel or initData sign-in, and it depends on web working well inside Telegram."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Focused donor subset: sign-in via Telegram, eligibility, find a centre, book a donation, respond to urgent requests, notifications (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "auth-session",
+        "title": "How should the browser apps hold the session with the backend?",
+        "body": "Staff and admin apps handle sensitive data, so token storage matters. The apps are on different origins from the API possibly, and the mini app signs in with Telegram initData instead of a password or OTP. This choice sets cookie, CORS and CSRF handling, and it touches the backend auth design (ACC area) as an assumption. The detailed auth flow stays in the ACC PRDs.",
+        "options": [
+          {
+            "label": "httpOnly secure cookie session (short access + rotating refresh) for web, centre-web and admin-web; mini app uses a bearer token in memory obtained from initData (Recommended)",
+            "description": "Keeps tokens out of JavaScript in the three browser apps, which protects against XSS theft. The mini app runs in a WebView where cookies are unreliable, so it re-authenticates from initData each launch and keeps the token in memory only. Needs CSRF protection and a shared parent domain or proxy.",
+            "recommended": true
+          },
+          {
+            "label": "Bearer tokens in memory with refresh in httpOnly cookie, in all four apps",
+            "description": "Uniform client code, but more moving parts in the browser and a bigger XSS exposure for access tokens."
+          },
+          {
+            "label": "Bearer tokens in localStorage in all four apps",
+            "description": "Simplest to build, but any XSS steals the session, which is unacceptable for staff and admin apps."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "jwt bearer tokens in httpOnly cookies"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "hosting",
+        "title": "How should the four apps be hosted and routed relative to the API?",
+        "body": "JWTs in httpOnly cookies work cleanly only if the browser sees the apps and the API as same-site. Telegram WebViews (iOS especially) can block third-party cookies, so the mini app is the risk case. The choice sets CORS, CSRF and cookie `SameSite` settings. Hosting provider choice itself belongs to the infra decision task. This question only fixes the domain shape.",
+        "options": [
+          {
+            "label": "Sibling subdomains under one registrable domain, API at api.<domain>, cookies on the parent domain with SameSite=Lax; mini app served from the same domain so its cookies stay first-party (Recommended)",
+            "description": "web, centre, admin and mini app are all same-site with the API, so cookies work without SameSite=None. CSRF is handled with a double-submit token or custom header. If a WebView still drops cookies, the mini app falls back to a bearer token from initData kept in memory (documented as a contingency).",
+            "recommended": true
+          },
+          {
+            "label": "Each app proxies `/api` to the backend (same origin per app)",
+            "description": "Strictest same-origin model with no CORS, but needs a proxy layer per app and complicates deploys."
+          },
+          {
+            "label": "Separate domains per app with SameSite=None cookies",
+            "description": "Flexible, but third-party-cookie blocking makes it unreliable, especially in Telegram WebViews and Safari."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Each app proxies `/api` to the backend (same origin per app)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "testing",
+        "title": "What test and quality tooling should every frontend app have?",
+        "body": "Your rules require 80% coverage, unit plus integration plus E2E, and Playwright with accessibility checks for web work. Each app is its own repo, so the tooling baseline is repeated in four places. Fixing it here keeps the repos consistent and gives ENG scaffold tasks a clear target. API mocking matters because the apps are built against a backend that is still growing.",
+        "options": [
+          {
+            "label": "Vitest + Testing Library + MSW (mocked from OpenAPI) for unit/integration; Playwright for E2E with axe accessibility checks; ESLint, Prettier, tsc in CI; 80% coverage gate (Recommended)",
+            "description": "Vitest fits Vite natively. MSW lets apps be built and tested ahead of backend endpoints. Playwright covers critical flows and breakpoints (320/768/1024/1440), and axe covers accessibility, with the same setup in all four repos.",
+            "recommended": true
+          },
+          {
+            "label": "Jest + Testing Library + Cypress",
+            "description": "Familiar to many teams, but Jest needs extra config with Vite and Cypress is slower and weaker on multi-browser/WebKit."
+          },
+          {
+            "label": "Unit tests only for now; add E2E later",
+            "description": "Faster start but conflicts with the mandatory E2E rule for critical flows."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Vitest + Testing Library + MSW (mocked from OpenAPI) for unit/integration; Playwright for E2E with axe accessibility checks; ESLint, Prettier, tsc in CI; 80% coverage gate (Recommended)"
+    }
+  ],
+  "error": null
+}
