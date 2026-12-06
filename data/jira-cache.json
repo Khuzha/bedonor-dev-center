@@ -1,0 +1,2939 @@
+{
+  "syncedAt": "2026-12-06T14:01:54.633Z",
+  "tasks": {
+    "BEDONOR-2": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000000",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-3": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000001",
+      "labels": [
+        "backend",
+        "decision"
+      ]
+    },
+    "BEDONOR-40": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000002",
+      "labels": [
+        "admin-web",
+        "centre-web",
+        "decision",
+        "donor-web",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-41": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000003",
+      "labels": [
+        "decision",
+        "donor-bot",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-42": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000004",
+      "labels": [
+        "backend",
+        "decision"
+      ]
+    },
+    "BEDONOR-43": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000005",
+      "labels": [
+        "backend",
+        "decision"
+      ]
+    },
+    "BEDONOR-44": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000006",
+      "labels": [
+        "backend",
+        "decision"
+      ]
+    },
+    "BEDONOR-45": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000007",
+      "labels": [
+        "backend",
+        "decision"
+      ]
+    },
+    "BEDONOR-46": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000008",
+      "labels": [
+        "backend",
+        "decision"
+      ]
+    },
+    "BEDONOR-47": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000009",
+      "labels": [
+        "backend",
+        "decision"
+      ]
+    },
+    "BEDONOR-48": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000010",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-49": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000011",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-50": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000012",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-51": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000013",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-52": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000014",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-53": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000015",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-54": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000016",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-55": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000017",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-56": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000018",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-57": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000019",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-58": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000020",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-59": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000021",
+      "labels": [
+        "admin-web",
+        "backend",
+        "centre-web",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-60": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000022",
+      "labels": [
+        "admin-web",
+        "centre-web",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-61": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000023",
+      "labels": [
+        "donor-web",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-62": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000024",
+      "labels": [
+        "centre-web",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-63": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000025",
+      "labels": [
+        "admin-web",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-64": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000026",
+      "labels": [
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-65": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000027",
+      "labels": [
+        "donor-bot",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-66": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000028",
+      "labels": [
+        "horizontal",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-67": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000029",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-68": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000030",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-69": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000031",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-70": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000032",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-71": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000033",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-72": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000034",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-73": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000035",
+      "labels": [
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-74": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000036",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-75": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000037",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-76": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000038",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-77": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000039",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-78": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000040",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-79": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000041",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-80": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000042",
+      "labels": [
+        "admin-web",
+        "backend",
+        "centre-web",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-81": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000043",
+      "labels": [
+        "admin-web",
+        "backend",
+        "centre-web",
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-82": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000044",
+      "labels": [
+        "admin-web",
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-83": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000045",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-84": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000046",
+      "labels": [
+        "admin-web",
+        "backend",
+        "centre-web",
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-85": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000047",
+      "labels": [
+        "admin-web",
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-86": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000048",
+      "labels": [
+        "backend",
+        "donor-web",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-87": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000049",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-88": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000050",
+      "labels": [
+        "admin-web",
+        "backend",
+        "centre-web",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-89": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000051",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-90": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000052",
+      "labels": [
+        "backend",
+        "centre-web",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-91": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000053",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-92": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000054",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-93": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000055",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-94": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000056",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-95": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000057",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-96": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000058",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-97": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000059",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-98": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000060",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-99": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000061",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-100": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000062",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-101": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000063",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-102": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000064",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-103": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000065",
+      "labels": [
+        "admin-web",
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-104": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000066",
+      "labels": [
+        "backend",
+        "centre-web",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-105": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000067",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-106": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000068",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-107": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000069",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-108": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000070",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-109": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000071",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-110": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000072",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-111": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000073",
+      "labels": [
+        "backend",
+        "donor-web",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-112": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000074",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-113": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000075",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-114": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000076",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-115": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000077",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-116": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000078",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-117": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000079",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-118": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000080",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-119": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000081",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-120": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000082",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-121": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000083",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-122": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000084",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-123": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000085",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-124": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000086",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-125": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000087",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-126": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000088",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-127": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000089",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-128": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000090",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-129": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000091",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-130": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000092",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-131": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000093",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-132": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000094",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-133": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000095",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-134": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000096",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-135": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000097",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-136": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000098",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-137": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000099",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-138": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000100",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-139": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000101",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-140": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000102",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-141": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000103",
+      "labels": [
+        "backend",
+        "centre-web",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-142": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000104",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-143": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000105",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-144": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000106",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-145": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000107",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-146": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000108",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-147": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000109",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-148": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000110",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-149": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000111",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-150": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000112",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-151": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000113",
+      "labels": [
+        "backend",
+        "donor-web",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-152": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000114",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-153": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000115",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-154": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000116",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-155": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000117",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-156": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000118",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-157": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000119",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-158": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000120",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "slice"
+      ]
+    },
+    "BEDONOR-159": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000121",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-160": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000122",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-161": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000123",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-162": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000124",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-163": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000125",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-164": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000126",
+      "labels": [
+        "backend",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-165": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000127",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-166": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000128",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-167": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000129",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-168": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000130",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-169": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000131",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-170": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000132",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-171": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000133",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-172": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000134",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-173": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000135",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-174": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000136",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-175": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000137",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-176": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000138",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-177": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000139",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-178": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000140",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-179": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000141",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-180": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000142",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-181": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000143",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-182": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000144",
+      "labels": [
+        "horizontal"
+      ]
+    },
+    "BEDONOR-183": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000145",
+      "labels": [
+        "horizontal"
+      ]
+    },
+    "BEDONOR-184": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000146",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-185": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000147",
+      "labels": [
+        "horizontal"
+      ]
+    },
+    "BEDONOR-186": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000148",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-187": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000149",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-188": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000150",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-189": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000151",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-190": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000152",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-191": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000153",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-192": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000154",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-193": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000155",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-194": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000156",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-195": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000157",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-196": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000158",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-197": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000159",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-198": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000160",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-199": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000161",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-200": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000162",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-201": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000163",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-202": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000164",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-203": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000165",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-204": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000166",
+      "labels": [
+        "backend",
+        "donor-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-205": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000167",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-206": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000168",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-207": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000169",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-208": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000170",
+      "labels": [
+        "backend",
+        "centre-web",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-209": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000171",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-210": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000172",
+      "labels": [
+        "backend",
+        "donor-web",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-211": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000173",
+      "labels": [
+        "admin-web",
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-212": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000174",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-213": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000175",
+      "labels": [
+        "backend",
+        "donor-web",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-214": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000176",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-215": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000177",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-216": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000178",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-217": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000179",
+      "labels": [
+        "backend",
+        "centre-web",
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-218": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000180",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-219": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000181",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "horizontal",
+        "mini-app"
+      ]
+    },
+    "BEDONOR-220": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000182",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-221": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000183",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-222": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000184",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-223": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000185",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-224": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000186",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-225": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000187",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-226": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000188",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-227": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000189",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-228": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000190",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-229": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000191",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "mini-app",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-230": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000192",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-231": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000193",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-232": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000194",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-233": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000195",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-234": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000196",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-235": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000197",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-236": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000198",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-237": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000199",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-238": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000200",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-239": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000201",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-240": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000202",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-241": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000203",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-242": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000204",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-243": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000205",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-244": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000206",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-245": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000207",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-246": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000208",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-247": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000209",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-248": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000210",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-249": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000211",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-250": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000212",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-251": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000213",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-252": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000214",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-253": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000215",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-254": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000216",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-255": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000217",
+      "labels": [
+        "admin-web",
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-256": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000218",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-257": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000219",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-258": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000220",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-259": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000221",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-260": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000222",
+      "labels": [
+        "backend",
+        "donor-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-261": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000223",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-262": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000224",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-263": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000225",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-264": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000226",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-265": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000227",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-266": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000228",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-267": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000229",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-268": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000230",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice",
+        "staff-bot"
+      ]
+    },
+    "BEDONOR-269": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000231",
+      "labels": [
+        "backend",
+        "centre-web",
+        "slice"
+      ]
+    },
+    "BEDONOR-270": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000232",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-271": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000233",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-272": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000234",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-273": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000235",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-274": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000236",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-275": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000237",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-276": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000238",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-277": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000239",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-278": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000240",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-279": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000241",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-280": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000242",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-281": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000243",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-282": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000244",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-283": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000245",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-284": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000246",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-285": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000247",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-286": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000248",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-287": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000249",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-288": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000250",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-289": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000251",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-290": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000252",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-291": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000253",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-292": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000254",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-293": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000255",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-294": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000256",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-295": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000257",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-296": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000258",
+      "labels": [
+        "backend",
+        "horizontal"
+      ]
+    },
+    "BEDONOR-297": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000259",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-298": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000260",
+      "labels": [
+        "backend",
+        "horizontal",
+        "prd-missing"
+      ]
+    },
+    "BEDONOR-299": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000261",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-300": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000262",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-301": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000263",
+      "labels": [
+        "backend",
+        "donor-bot",
+        "donor-web",
+        "mini-app",
+        "slice"
+      ]
+    },
+    "BEDONOR-302": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000264",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-303": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000265",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-304": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000266",
+      "labels": [
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-305": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000267",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-306": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000268",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-307": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000269",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-308": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000270",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-309": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000271",
+      "labels": [
+        "admin-web",
+        "backend",
+        "slice"
+      ]
+    },
+    "BEDONOR-310": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000272",
+      "labels": [
+        "admin-web",
+        "backend",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-311": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000273",
+      "labels": [
+        "backend",
+        "donor-web",
+        "prd-missing",
+        "slice"
+      ]
+    },
+    "BEDONOR-312": {
+      "status": "Backlog",
+      "statusCategory": "new",
+      "rank": "000274",
+      "labels": [
+        "backend",
+        "centre-web",
+        "prd-missing",
+        "slice"
+      ]
+    }
+  }
+}
