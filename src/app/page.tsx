@@ -11,10 +11,14 @@ import { ReleaseLadder } from '../components/ReleaseLadder';
 import { SetupCard } from '../components/SetupCard';
 import { SyncButton } from '../components/SyncButton';
 import { loadOverview } from '../lib/detail';
+import { ROOT, rootProblem } from '../lib/paths';
+import { RootProblem } from '../components/RootProblem';
 
 export const dynamic = 'force-dynamic';
 
 export default function OverviewPage() {
+  const problem = rootProblem(ROOT);
+  if (problem) return <RootProblem message={problem} />;
   const o = loadOverview();
   const { progress } = o;
   return (

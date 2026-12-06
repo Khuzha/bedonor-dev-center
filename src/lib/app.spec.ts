@@ -4,7 +4,12 @@ import { guarded } from './api';
 import { loadDetail, loadOverview } from './detail';
 import { Conflict } from './flows';
 import { implementPrompt, grillStartPrompt, preparePrompt } from './prompts';
-import { recordTask } from './record';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { commitsAhead, commitsAheadIn, isBackendPath, recordTask } from './record';
 import { activeRun, createRun, emit, finish, listRuns, markOrphans, readLog, readRun, subscribe, updateRun } from './runs';
 import { findTask } from './detail';
 
@@ -58,6 +63,49 @@ describe('detail and api', () => {
     expect((await guarded(async () => { throw new Conflict('busy'); })(local(), undefined)).status).toBe(409);
     expect((await guarded(async () => { throw new Error('x'); })(local(), undefined)).status).toBe(500);
     expect((await guarded(async () => new Response('ok'))(local(), undefined)).status).toBe(200);
+  });
+});
+
+describe('commitsAhead', () => {
+  it('is 0 on a fresh branch, 1 after a commit, and null outside a repo', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'dc-git-'));
+    const git = (...a: string[]) => execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { cwd: dir });
+    git('init', '-b', 'main');
+    writeFileSync(path.join(dir, 'a'), '1');
+    git('add', '.');
+    git('commit', '-m', 'base');
+    git('switch', '-c', 'task');
+    expect(await commitsAhead(dir)).toBe(0);
+    writeFileSync(path.join(dir, 'a'), '2');
+    git('commit', '-am', 'work');
+    expect(await commitsAhead(dir)).toBe(1);
+    expect(await commitsAhead(mkdtempSync(path.join(tmpdir(), 'dc-none-')))).toBeNull();
+  });
+});
+
+describe('submodule-aware record helpers', () => {
+  it('recognises backend files and the backend submodule pointer, nothing else', () => {
+    expect(['backend', 'backend/src/a.ts'].every(isBackendPath)).toBe(true);
+    expect(['backend-notes.md', 'dev-center/backend/x', 'docs/a.md'].some(isBackendPath)).toBe(false);
+  });
+  it('sums commits ahead of main over several repos and ignores repos that cannot answer', async () => {
+    const mk = (commits: number) => {
+      const dir = mkdtempSync(path.join(tmpdir(), 'dc-multi-'));
+      const git = (...a: string[]) => execFileSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', ...a], { cwd: dir });
+      git('init', '-b', 'main');
+      writeFileSync(path.join(dir, 'a'), '0');
+      git('add', '.');
+      git('commit', '-m', 'base');
+      git('switch', '-c', 'task');
+      for (let i = 1; i <= commits; i += 1) {
+        writeFileSync(path.join(dir, 'a'), String(i));
+        git('commit', '-am', `c${i}`);
+      }
+      return dir;
+    };
+    expect(await commitsAheadIn([mk(0), mk(2), mkdtempSync(path.join(tmpdir(), 'dc-none-'))])).toBe(2);
+    expect(await commitsAheadIn([mkdtempSync(path.join(tmpdir(), 'dc-none-'))])).toBeNull();
+    expect(await commitsAheadIn([])).toBeNull();
   });
 });
 

@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-12-06T14:01:54.633Z",
+  "syncedAt": "2026-12-06T14:18:05.617Z",
   "tasks": {
     "BEDONOR-2": {
-      "status": "Backlog",
-      "statusCategory": "new",
+      "status": "Done",
+      "statusCategory": "done",
       "rank": "000000",
       "labels": [
         "backend",

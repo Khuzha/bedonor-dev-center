@@ -9,6 +9,7 @@ const ALLOW: Decision = { allow: true };
 const deny = (message: string): Decision => ({ allow: false, message });
 
 const BASH_ALLOWED = new Set(['npm', 'npx', 'docker', 'git', 'gh', 'cd']);
+const NPX_ALLOWED = new Set(['prisma', 'jest', 'vitest', 'eslint']);
 const PATH_TOOLS = new Set(['Read', 'Edit', 'Write', 'NotebookEdit', 'Glob', 'Grep']);
 const HARMLESS_TOOLS = new Set(['Skill', 'TodoWrite']);
 const WRITE_TOOLS = new Set(['Edit', 'Write', 'NotebookEdit']);
@@ -21,8 +22,17 @@ const inside = (root: string, p: string): boolean => {
   return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
 };
 
-// A run must not rewrite its own guardrails (this policy, hooks and settings, git internals) or the console itself.
-const PROTECTED = ['.git', '.claude', 'dev-center'];
+// A run must not rewrite its own guardrails: this policy and the code that enforces it, hooks and settings, git internals.
+// The rest of dev-center/ stays editable because some tasks (repo layout, BEDONOR_ROOT) change the console.
+const PROTECTED = [
+  '.git',
+  '.claude',
+  'dev-center/src/lib/policy.ts',
+  'dev-center/src/lib/claude.ts',
+  'dev-center/src/lib/guard.ts',
+  'dev-center/src/lib/api.ts',
+  'dev-center/src/app/api',
+];
 const isProtected = (root: string, p: string): boolean =>
   PROTECTED.some((dir) => {
     const rel = path.relative(path.join(root, dir), path.resolve(root, p));
@@ -39,8 +49,8 @@ export function checkBash(command: string): Decision {
     const words = segment.trim().split(/\s+/).filter(Boolean);
     if (words.length === 0) continue;
     if (!BASH_ALLOWED.has(words[0])) return deny(`"${words[0]}" is not on the Bash allowlist (npm, npx prisma, docker, git, gh)`);
-    if (words[0] === 'npx' && words[1] !== 'prisma' && words[1] !== 'jest' && words[1] !== 'eslint') {
-      return deny('Only npx prisma, jest and eslint are allowed');
+    if (words[0] === 'npx' && !NPX_ALLOWED.has(words[1])) {
+      return deny('Only npx prisma, jest, vitest and eslint are allowed');
     }
     if (words[0] === 'git' && words[1] === 'push' && words.some((w) => w === '--force' || w === '-f' || w.startsWith('--force-'))) {
       return deny('Force push is not allowed');
@@ -57,7 +67,7 @@ export function checkTool(tool: string, input: Record<string, unknown>, repoRoot
     const target = String(input.file_path ?? input.notebook_path ?? input.path ?? '');
     if (target && isSecretPath(target)) return deny('Secret files are off limits');
     if (WRITE_TOOLS.has(tool) && !inside(repoRoot, target)) return deny('Writes are limited to the repository');
-    if (WRITE_TOOLS.has(tool) && isProtected(repoRoot, target)) return deny('Writes to .git, .claude and dev-center are not allowed');
+    if (WRITE_TOOLS.has(tool) && isProtected(repoRoot, target)) return deny('Writes to .git, .claude and the dev-center guardrail files are not allowed');
     return ALLOW;
   }
   return deny(`Tool ${tool} is not available in dev-center runs`);

@@ -5,7 +5,7 @@ import { findPrUrl } from './gh';
 import { readGrill } from './grill';
 import { jiraConfigFromEnv, readCache } from './jira';
 import { buildTasks, loadPlan, mvpReleaseCodes } from './plan';
-import { DATA_DIR, ROOT, taskDocsDir } from './paths';
+import { DATA_DIR, ROOT, submoduleDirs, taskDocsDir } from './paths';
 import { blockersOf, computeProgress, findNext } from './progress';
 import { readSnapshots } from './record';
 import { listRuns, markOrphans } from './runs';
@@ -56,7 +56,7 @@ export async function loadDetail(key: string) {
   const byKey = new Map(all.map((t) => [t.key, t]));
   const docs = taskDocsDir(key);
   const snapshots = readSnapshots(key);
-  const prUrl = snapshots.at(-1)?.prUrl ?? (await findPrUrl(task.branch));
+  const prUrl = snapshots.at(-1)?.prUrl ?? (await findPrUrl(task.branch, [ROOT, ...submoduleDirs(ROOT)]));
   return {
     task: { ...task, prUrl },
     dependencies: task.dependsOn.map((k) => byKey.get(k)).filter((t): t is Task => t !== undefined),

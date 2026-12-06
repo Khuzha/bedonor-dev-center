@@ -1,12 +1,15 @@
 # Bedonor Dev Center
 
+This is its own repo (`bedonor-dev-center`), normally checked out as the `dev-center/` submodule of the top-level `bedonor` repo. It also runs alone: point `BEDONOR_ROOT` at a checkout of the top-level repo, otherwise the pages show a message asking for it.
+
 Local console for the Bedonor build: MVP progress (100% = every task in P-ENG..P4 Done), the next task, the pre-task grill, implementation runs, tests and coverage per task. Architecture and decisions: `docs/architecture/dev-center-architecture.md`.
 
 ```bash
 cd dev-center
 npm install
 cp .env.example .env     # add JIRA_EMAIL and JIRA_API_TOKEN; without them the plan shows with every task To Do
-npm run dev              # http://127.0.0.1:3000 (bound to localhost only, no login: never expose the port)
+                         # optional BEDONOR_ROOT: the top-level checkout with docs/ and tools/ (default: the parent folder)
+npm run dev              # http://127.0.0.1:3100 (bound to localhost only, no login: never expose the port)
 ```
 
 | Command | What it does |

@@ -1,0 +1,217 @@
+{
+  "sessionId": "3ea61820-ce55-4e7e-a618-dc6187eda376",
+  "status": "confirmed",
+  "current": null,
+  "summary": "- The monorepo becomes a thin top-level repo plus four git submodules. This replaces the npm workspaces / Turborepo idea, so no JS workspace tooling is added.\n- Four private GitHub repos are created under the user's account with `gh`: `bedonor-backend` at `backend/`, `bedonor-web` at `web/` (donor and recipient portal), `bedonor-admin-web` at `admin-web/` and `bedonor-dev-center` at `dev-center/`.\n- `.gitmodules` uses HTTPS URLs and `branch = main` for each submodule.\n- `backend/` and `dev-center/` are split out of the root repo with history kept (`git filter-repo` or `git subtree split`), pushed, then replaced by submodules.\n- `web/` and `admin-web/` start as placeholders: README with scope, a CLAUDE.md stub saying the stack is pending ENG-03 (BEDONOR-40), and a .gitignore. They have no package.json or framework code. The centre-web and mini-app repos are raised in ENG-03.\n- Each repo is independent: it builds, tests and deploys on its own, and everything it needs lives inside it.\n- The top-level repo keeps only the AI and project-wide assets: root CLAUDE.md, skills, `.mcp.json`, `graphify-out/`, plus `docs/` and `tools/` (plan, publish), which the user chose to leave there. It carries no app code.\n- Each repo gets its own CLAUDE.md with only the parts that concern it. Backend: all backend sections, with commands now run from the repo root. Dev-center: its section. The root CLAUDE.md keeps the overview, layout, plan and gate, grill format and submodule rules, and points to the per-repo files.\n- The dev-center finds `docs/`, `tools/` and the app repos through a `BEDONOR_ROOT` env var. It is validated at startup, listed in `.env.example`, and defaults to the parent checkout (`..`). Paths that were hard-coded `../` are updated, and the dev-center still starts alone.\n- The root CLAUDE.md gets a submodule routine:\n  - Start a session with `git pull --recurse-submodules` and `git submodule update --init --recursive`.\n  - Work on a feature branch inside the submodule and open the PR in that repo.\n  - After it merges, run `git submodule update --remote --merge` at the top level and commit the pointer bumps as `chore: bump submodules`.\n  - Before finishing a task, `git submodule status` must show no `+` or `-` entries.\n- Commands such as `npm run record` and the backend commands in CLAUDE.md are updated to the new locations.\n- `dev-center/data/` (Jira cache, grill answers, run logs) is committed in the dev-center repo, as the user chose. Run logs may contain sensitive output, so no secrets or `.env` files go in, and the dev-center is committed with its currently uncommitted README and package.json changes.\n- The old `backend/.husky` pre-commit gap goes away: git is now rooted in `bedonor-backend`, so husky installs from the backend repo.\n- Out of scope for ENG-01: CI (ENG-11), deployment (ENG-12), the frontend stack (ENG-03) and bounded-context folders (ENG-02).\n- Record the answers as an ADR in `docs/architecture/adr-NNN-repo-and-submodule-layout.md`, and add a summary comment to BEDONOR-2 in Jira.",
+  "history": [
+    {
+      "question": {
+        "type": "question",
+        "id": "workspace-tool",
+        "title": "Which workspace tooling should the monorepo use?",
+        "body": "The git repo is already rooted at the repo root. `backend/` and `dev-center/` each have their own npm install and lockfile, and there is no root package.json. ENG-03 (frontend stack), ENG-04 (bot) and ENG-11 (CI) will add more apps, so ENG-01 has to pick the tooling they all share. Backend commands in CLAUDE.md say to run from `backend/`, so the choice should keep that working.",
+        "options": [
+          {
+            "label": "npm workspaces, no task runner (Recommended)",
+            "description": "A root package.json with workspaces: backend, dev-center and the future apps. It uses the npm that is already in use, has one lockfile and adds no new dependency. Root scripts run `npm -w` per app. A runner like Turborepo can be added later if builds get slow.",
+            "recommended": true
+          },
+          {
+            "label": "pnpm workspaces",
+            "description": "Faster installs and stricter dependency isolation. It means migrating both existing apps, the Dockerfile and the CLAUDE.md commands, and everyone needs pnpm."
+          },
+          {
+            "label": "npm workspaces + Turborepo",
+            "description": "Adds task caching and a pipeline from day one. It is more config and one more dependency while there are only two apps."
+          },
+          {
+            "label": "Keep independent packages, no root workspace",
+            "description": "Leave each app with its own lockfile and add only root docs and scripts. It is the least work, but there is no shared tooling or dependency hoisting."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "create bedonor-backend for backend, bedonor-web for users' web ui, bedonor-admin-web for admins' web ui, bedonor-dev-center for dev center web ui and move the code of each part to those repos. use them as submodules at the top-level repo. update @CLAUDE.md to update submodules and keep them up-to-date"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "submodule-hosting",
+        "title": "Where should the four new repos live, and how should the existing code move into them?",
+        "body": "You chose separate repos (bedonor-backend, bedonor-web, bedonor-admin-web, bedonor-dev-center) added as submodules of this top-level repo. The root repo has only 2 commits, so history is small. Submodules need a remote URL that everyone and CI can reach. Also, `bedonor-web` and `bedonor-admin-web` have no code today, and the frontend stack is still undecided (ENG-03, BEDONOR-40).",
+        "options": [
+          {
+            "label": "GitHub, private repos under your account, history kept for backend and dev-center (Recommended)",
+            "description": "Create the repos with `gh`, split `backend/` and `dev-center/` out with `git filter-repo` or `git subtree split` so their commits carry over, and push. The two web repos start as empty repos (README only) and get their scaffold after ENG-03. Submodules are added at `backend/`, `dev-center/`, `web/` and `admin-web/` with HTTPS URLs.",
+            "recommended": true
+          },
+          {
+            "label": "GitHub, private repos under a new GitHub organization",
+            "description": "Same as above, but under an org, which is better for adding teammates and CI permissions later. You would create the org first."
+          },
+          {
+            "label": "GitHub, private repos, fresh history (copy files, no history)",
+            "description": "Simplest to do: copy the files into new repos with a single initial commit. The 2 commits of history stay only in the root repo."
+          },
+          {
+            "label": "Local bare repos only for now",
+            "description": "No remote yet, so submodule URLs are local paths. This blocks CI (ENG-11) and anyone else cloning the repo."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "GitHub, private repos under your account, history kept for backend and dev-center (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "root-tooling",
+        "title": "With every app in its own repo, what workspace tooling should the root repo carry?",
+        "body": "Separate submodule repos each keep their own package.json and lockfile, so npm workspaces at the root no longer apply (that answer to my first question is replaced by your repo split). The root repo keeps docs/, tools/ and CLAUDE.md. The dev-center reads docs/ and tools/plan/ by path from the root, so it has to keep working when it is a submodule at `dev-center/`.",
+        "options": [
+          {
+            "label": "Root scripts for submodules, no JS workspace (Recommended)",
+            "description": "A root package.json with no workspaces, only scripts: `bootstrap` (git submodule update --init --recursive, then npm ci in each app), `sync` (update submodules to the tracked branch and bump the pointers), `status`, and `lint`/`test`/`build` that run per app. Submodules pin each app to a commit, and CLAUDE.md documents the update routine.",
+            "recommended": true
+          },
+          {
+            "label": "Makefile instead of npm scripts",
+            "description": "Same commands as a Makefile. No Node needed at the root, but the rest of the repo's tooling is npm-based, so two entry points."
+          },
+          {
+            "label": "Only git submodule commands, no root scripts",
+            "description": "Document the git commands in CLAUDE.md and add nothing else. Least to maintain, but commands are longer and easy to get wrong."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "each repo has to be independant to be developed and delivered (deployed). everything should be scoped within a repo. the only thing what should stay on top-level repo is AI features - top-level @CLAUDE.md, skills and etc. but each repo has to have its own @CLAUDE.md too – you should take info from top-level CLAUDE.md down to them (the parts which are related to them only)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "docs-home",
+        "title": "Where do `docs/` (PRDs, foundations, ADRs, implementation plan) and `tools/` (plan, publish) go?",
+        "body": "You said only AI features stay in the top-level repo: CLAUDE.md, skills, .mcp.json and similar. `docs/` and `tools/` are not AI features, and they are not part of backend, web, admin-web or dev-center today. The dev-center already reads `docs/` and `tools/plan/` by path (grill drafts, plan JSON, PRDs). Each repo has to build and deploy on its own, so the dev-center can't depend on files outside its repo.",
+        "options": [
+          {
+            "label": "New fifth repo `bedonor-docs` as a submodule (Recommended)",
+            "description": "It holds docs/ and tools/plan + tools/publish. Product docs are shared by every app, so they shouldn't belong to one app. The dev-center reads them through a configurable DOCS_PATH (default: the submodule next to it in the top-level repo) and still deploys without it. ADRs go in bedonor-docs. Every app repo's CLAUDE.md links to PRDs by feature ID.",
+            "recommended": true
+          },
+          {
+            "label": "Move docs/ and tools/ into bedonor-dev-center",
+            "description": "Four repos exactly as you listed. The dev-center is already the centre of development and owns the plan. The cost is that the backend and web repos have no home for ADRs and PRDs except through the dev-center repo, and the dev-center deploy bundle carries all the docs."
+          },
+          {
+            "label": "Keep docs/ and tools/ in the top-level repo",
+            "description": "Nothing moves. The dev-center reads them by path when run from the top-level checkout, so it is not independent for the docs. It breaks your rule that only AI features stay at the top."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Keep docs/ and tools/ in the top-level repo"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "devcenter-docs-link",
+        "title": "How should the dev-center find `docs/` and `tools/` now that they stay at the top level and the dev-center is its own repo?",
+        "body": "The dev-center reads PRDs, the plan JSON, grill drafts and ADRs from the top-level repo by relative path, and its headless runs execute Claude inside the other repos. As a submodule it sits at `dev-center/` under the top-level repo, but it should still build and deploy alone. Same question applies to how it finds the app repos (backend, web, admin-web) for runs and tests.",
+        "options": [
+          {
+            "label": "Configurable root via env, default to the parent checkout (Recommended)",
+            "description": "The dev-center reads `BEDONOR_ROOT` (validated at startup, documented in `.env.example`). It defaults to `..` when run as a submodule, so local work needs no setup. Deployed alone, it runs against a clone of the top-level repo at that path or shows an empty state. App repos are found as `$BEDONOR_ROOT/backend`, `web` and so on.",
+            "recommended": true
+          },
+          {
+            "label": "Hard-coded `../` paths as today",
+            "description": "No change to dev-center code. It works only inside the top-level checkout, so it is not independently deployable."
+          },
+          {
+            "label": "Dev-center clones the top-level repo itself at runtime",
+            "description": "Fully independent, but adds git credentials, clone handling and sync logic to the dev-center. Too much for ENG-01."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Configurable root via env, default to the parent checkout (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "submodule-paths",
+        "title": "What should the submodule directories be called, and how are pointers kept current?",
+        "body": "The repos are named bedonor-backend, bedonor-web, bedonor-admin-web and bedonor-dev-center. Existing docs, scripts and CLAUDE.md refer to `backend/` and `dev-center/`, and the dev-center finds the apps by directory. Pointers also drift: a commit in a submodule does nothing at the top level until the pointer is bumped.",
+        "options": [
+          {
+            "label": "Short dirs `backend/`, `web/`, `admin-web/`, `dev-center/`, tracking `main` (Recommended)",
+            "description": "Keeps every existing path and command valid. `.gitmodules` sets `branch = main` for each. CLAUDE.md rule: work inside a submodule on a feature branch and open the PR in that repo; after it merges, run `git submodule update --remote --merge` at the top level and commit the pointer bumps in a `chore: bump submodules` commit. Start of every session: `git pull --recurse-submodules`; before finishing a task, check `git submodule status` shows no `+` (unpinned) entries.",
+            "recommended": true
+          },
+          {
+            "label": "Full repo names as dirs (`bedonor-backend/` and so on)",
+            "description": "Directory matches the repo name, but every existing path in docs, Dockerfiles, dev-center config and CLAUDE.md changes."
+          },
+          {
+            "label": "Short dirs, pinned to commits, bumps only by hand",
+            "description": "No `branch` tracking in `.gitmodules`, so pointers move only when you choose. Safer for reproducibility, but pointers go stale unless someone remembers."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Short dirs `backend/`, `web/`, `admin-web/`, `dev-center/`, tracking `main` (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "web-initial",
+        "title": "What should `bedonor-web` and `bedonor-admin-web` contain until ENG-03 picks the frontend stack?",
+        "body": "ENG-03 (BEDONOR-40) decides the frontend stack and app split (donor web, centre web, admin web, mini app). Note the plan has a centre web and a mini app too, which have no repo in your list yet. A scaffold chosen now would pre-empt that decision.",
+        "options": [
+          {
+            "label": "Placeholder only: README, CLAUDE.md stub, .gitignore, LICENSE-free (Recommended)",
+            "description": "Each repo gets a README saying its scope (web = donor and recipient portal; admin-web = admin portal), a CLAUDE.md stating that the stack is pending ENG-03, and a .gitignore. No package.json or framework code. ENG-03 then fills in the stack, and centre-web and mini-app repos are raised there.",
+            "recommended": true
+          },
+          {
+            "label": "Next.js + TypeScript scaffold in both",
+            "description": "The dev-center already uses Next.js, so it is familiar. It pre-empts ENG-03 and may need to be thrown away."
+          },
+          {
+            "label": "Don't create the two web repos yet",
+            "description": "Create only bedonor-backend and bedonor-dev-center now, and create the web repos when ENG-03 is done. This departs from your list."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Placeholder only: README, CLAUDE.md stub, .gitignore, LICENSE-free (Recommended)"
+    },
+    {
+      "question": {
+        "type": "question",
+        "id": "devcenter-data",
+        "title": "Should `dev-center/data/` (Jira cache, grill answers, run logs) be committed in the dev-center repo?",
+        "body": "`dev-center/data/grill/` and `dev-center/data/runs/` are untracked today, and the Jira cache lives in `data/` too. Grill answers and run records are the history of decisions, but cache and logs are machine state that churn on every sync, and each commit there would also dirty the submodule pointer.",
+        "options": [
+          {
+            "label": "Ignore data/ in git, keep it local (Recommended)",
+            "description": "`.gitignore` covers `data/`. Decisions are recorded where CLAUDE.md already says: PRDs, the open-decisions register, ADRs and Jira comments. No churn in the repo, and no secrets or run output pushed to GitHub.",
+            "recommended": true
+          },
+          {
+            "label": "Commit data/grill/ only, ignore cache and runs",
+            "description": "Keeps grill transcripts as history in the dev-center repo, at the cost of extra commits and a moving submodule pointer."
+          },
+          {
+            "label": "Commit all of data/",
+            "description": "Full history of runs and cache. Noisy, and run logs may contain sensitive output."
+          }
+        ],
+        "allowOther": true
+      },
+      "answer": "Commit all of data/"
+    }
+  ],
+  "error": null
+}

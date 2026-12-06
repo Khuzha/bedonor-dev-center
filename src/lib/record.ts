@@ -7,7 +7,7 @@ import { run } from './exec';
 import { findPrUrl } from './gh';
 import { jiraConfigFromEnv, syncJira, transitionToDone } from './jira';
 import { buildTasks, loadPlan } from './plan';
-import { DATA_DIR, ROOT } from './paths';
+import { DATA_DIR, ROOT, submoduleDirs } from './paths';
 import { SnapshotSchema, TASK_KEY } from './schemas';
 import type { Snapshot } from './schemas';
 import { readJson, writeJson } from './store';
@@ -18,14 +18,39 @@ export const snapshotFile = (key: string): string => path.join(DATA_DIR, 'snapsh
 
 export const readSnapshots = (key: string): Snapshot[] => readJson(snapshotFile(key), z.array(SnapshotSchema)) ?? [];
 
-/** Files touched on this branch (vs main) or still uncommitted. */
+/** The top-level repo plus every app that is its own git repo (submodules). */
+const repoDirs = (): string[] => [ROOT, ...submoduleDirs(ROOT)];
+
+/** True when a path belongs to backend/: files inside it, or the submodule pointer itself. */
+export const isBackendPath = (f: string): boolean => f === 'backend' || f.startsWith('backend/');
+
+/** Files touched on this branch (vs main) or still uncommitted, as root-relative paths across all repos. */
 async function changedFiles(): Promise<string[]> {
-  const [diff, status] = await Promise.all([
-    run('git', ['diff', '--name-only', 'main...HEAD'], ROOT, 30_000),
-    run('git', ['status', '--porcelain'], ROOT, 30_000),
-  ]);
-  const fromStatus = status.stdout.split('\n').map((l) => l.slice(3).trim()).filter(Boolean);
-  return [...(diff.ok ? diff.stdout.split('\n') : []), ...fromStatus].filter(Boolean);
+  const perRepo = await Promise.all(
+    repoDirs().map(async (dir) => {
+      const [diff, status] = await Promise.all([
+        run('git', ['diff', '--name-only', 'main...HEAD'], dir, 30_000),
+        run('git', ['status', '--porcelain'], dir, 30_000),
+      ]);
+      const fromStatus = status.stdout.split('\n').map((l) => l.slice(3).trim());
+      const prefix = dir === ROOT ? '' : `${path.relative(ROOT, dir)}/`;
+      return [...(diff.ok ? diff.stdout.split('\n') : []), ...fromStatus].filter(Boolean).map((f) => `${prefix}${f}`);
+    }),
+  );
+  return perRepo.flat();
+}
+
+/** Commits on HEAD that main does not have; null when git cannot tell (no main, not a repo). */
+export async function commitsAhead(cwd: string = ROOT, base = 'main'): Promise<number | null> {
+  const res = await run('git', ['rev-list', '--count', `${base}..HEAD`], cwd, 15_000);
+  const n = Number(res.stdout.trim());
+  return res.ok && Number.isInteger(n) ? n : null;
+}
+
+/** Commits ahead of main summed over the given repos; null only if none of them could answer. */
+export async function commitsAheadIn(dirs: readonly string[] = repoDirs()): Promise<number | null> {
+  const counts = (await Promise.all(dirs.map((d) => commitsAhead(d)))).filter((n): n is number => n !== null);
+  return counts.length === 0 ? null : counts.reduce((a, b) => a + b, 0);
 }
 
 async function runBackendTests(): Promise<{ jest: unknown; summary: unknown } | null> {
@@ -63,14 +88,19 @@ export async function recordTask(key: string): Promise<RecordResult> {
   const task = buildTasks(plan, null).find((t) => t.key === key);
   if (!task) return { ok: false, messages: [...messages, `${key} is not in the plan`] };
 
-  const touchesBackend = (await changedFiles()).some((f) => f.startsWith('backend/'));
+  // A run that ends without changing anything must not read as done (Claude can stop, blocked, with a clean exit).
+  if (!((await commitsAheadIn()) ?? 0)) {
+    return { ok: false, messages: [...messages, `No commits on ${task.branch} ahead of main: nothing was implemented, so ${key} is not marked Done. Run this on the task branch after committing.`] };
+  }
+
+  const touchesBackend = (await changedFiles()).some(isBackendPath);
   const gated = task.kind !== 'decision' && touchesBackend;
   if (gated) {
     const raw = await runBackendTests();
     if (!raw) return { ok: false, messages: [...messages, 'Backend tests produced no report; fix the test run first'] };
     const [commit, prUrl] = await Promise.all([
       run('git', ['rev-parse', '--short', 'HEAD'], ROOT, 10_000).then((r) => (r.ok ? r.stdout.trim() : null)),
-      findPrUrl(task.branch),
+      findPrUrl(task.branch, repoDirs()),
     ]);
     const snap = toSnapshot(raw.jest, raw.summary, commit, prUrl);
     writeJson(snapshotFile(key), [...readSnapshots(key), snap]);

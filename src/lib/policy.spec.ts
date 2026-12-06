@@ -9,6 +9,7 @@ describe('checkBash', () => {
     'npm test',
     'cd backend && npm run lint && npm run test:cov 2>&1',
     'npx prisma generate',
+    'npx vitest run',
     'git push -u origin BEDONOR-2-x',
     'gh pr create --title t',
     'docker compose up -d',
@@ -41,11 +42,14 @@ describe('checkTool', () => {
     expect(checkTool('Grep', { path: '/repo/backend/.env.local' }, root).allow).toBe(false);
   });
   it('protects git, claude settings and the console from writes but not from reads', () => {
-    for (const f of ['/repo/.git/config', '/repo/.claude/settings.json', '/repo/dev-center/src/lib/policy.ts']) {
+    for (const f of ['/repo/.git/config', '/repo/.claude/settings.json', '/repo/dev-center/src/lib/policy.ts', '/repo/dev-center/src/app/api/sync/route.ts']) {
       expect(checkTool('Edit', { file_path: f }, root).allow).toBe(false);
     }
     expect(checkTool('Read', { file_path: '/repo/dev-center/src/lib/policy.ts' }, root).allow).toBe(true);
     expect(checkTool('Write', { file_path: '/repo/backend/src/a.ts' }, root).allow).toBe(true);
+    // ordinary dev-center files stay editable (repo-layout and BEDONOR_ROOT tasks need them)
+    expect(checkTool('Write', { file_path: '/repo/dev-center/src/lib/paths.ts' }, root).allow).toBe(true);
+    expect(checkTool('Write', { file_path: '/repo/dev-center/.env' }, root).allow).toBe(false);
   });
   it('denies unlisted tools and routes Bash through the allowlist', () => {
     expect(checkTool('WebFetch', {}, root).allow).toBe(false);
