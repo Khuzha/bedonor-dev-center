@@ -4,6 +4,7 @@ import type { HookCallback, Options, SDKMessage } from '@anthropic-ai/claude-age
 import { checkTool } from './policy';
 import { ROOT } from './paths';
 import { systemAppend } from './prompts';
+import { modelSettings } from './settings';
 import { controllerOf, emit, updateRun } from './runs';
 import type { Run } from './schemas';
 
@@ -53,6 +54,7 @@ export async function runTurn(run: Run, phase: Run['phase'], prompt: string, res
     disallowedTools: ['AskUserQuestion'],
     hooks: { PreToolUse: [{ hooks: [policyHook] }] },
     env: childEnv(),
+    ...modelSettings(process.env, phase),
     canUseTool: async (tool, input) => {
       const d = checkTool(tool, input, ROOT);
       return d.allow ? { behavior: 'allow', updatedInput: input } : { behavior: 'deny', message: d.message ?? 'Denied' };
@@ -66,6 +68,7 @@ export async function runTurn(run: Run, phase: Run['phase'], prompt: string, res
         sessionId = m.session_id;
         updateRun(run.id, { sessionId });
       }
+      if (m.type === 'system' && m.subtype === 'init') emit(run.id, 'info', `Model: ${m.model}`);
       if (m.type === 'assistant') {
         for (const b of m.message.content as unknown as Block[]) {
           if (b.type === 'text' && b.text) emit(run.id, 'text', b.text);

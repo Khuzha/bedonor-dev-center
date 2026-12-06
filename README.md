@@ -19,6 +19,10 @@ npm run dev              # http://127.0.0.1:3100 (bound to localhost only, no lo
 | `npm run lint` | ESLint |
 | `npm run record -- BEDONOR-<n>` | The record step: sync Jira, run backend tests with coverage, snapshot the result, move the task to Done |
 
+## Model and cost
+
+Headless runs use the Claude Code default model unless you set `DEVCENTER_MODEL` in `.env`. `DEVCENTER_MODEL_PREPARE`, `_GRILL` and `_IMPLEMENT` override it per phase, and `DEVCENTER_EFFORT` (plus the same suffixes) sets the reasoning effort: `low`, `medium`, `high`, `xhigh` or `max`. Each run's log starts with a `Model:` line showing what was actually used. Restart the dev server after editing `.env`.
+
 ## Layout
 
 - `src/lib`: pure logic (`progress.ts`, `plan.ts`), Jira client, Claude runs (`claude.ts`, `flows.ts`), tool policy (`policy.ts`), record step (`record.ts`).
