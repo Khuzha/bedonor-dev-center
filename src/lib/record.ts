@@ -24,6 +24,10 @@ const repoDirs = (): string[] => [ROOT, ...submoduleDirs(ROOT)];
 /** True when a path belongs to backend/: files inside it, or the submodule pointer itself. */
 export const isBackendPath = (f: string): boolean => f === 'backend' || f.startsWith('backend/');
 
+/** Top-level paths that sit inside a submodule are pointer noise: that repo's own diff says what really changed. */
+export const outsideSubmodules = (files: readonly string[], names: readonly string[]): string[] =>
+  files.filter((f) => !names.includes(f.split('/')[0]));
+
 /** Files touched on this branch (vs main) or still uncommitted, as root-relative paths across all repos. */
 async function changedFiles(): Promise<string[]> {
   const perRepo = await Promise.all(
@@ -34,7 +38,8 @@ async function changedFiles(): Promise<string[]> {
       ]);
       const fromStatus = status.stdout.split('\n').map((l) => l.slice(3).trim());
       const prefix = dir === ROOT ? '' : `${path.relative(ROOT, dir)}/`;
-      return [...(diff.ok ? diff.stdout.split('\n') : []), ...fromStatus].filter(Boolean).map((f) => `${prefix}${f}`);
+      const own = [...(diff.ok ? diff.stdout.split('\n') : []), ...fromStatus].filter(Boolean);
+      return (dir === ROOT ? outsideSubmodules(own, submoduleDirs(ROOT).map((d) => path.basename(d))) : own).map((f) => `${prefix}${f}`);
     }),
   );
   return perRepo.flat();

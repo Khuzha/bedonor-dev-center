@@ -9,7 +9,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { commitsAhead, commitsAheadIn, isBackendPath, recordTask } from './record';
+import { commitsAhead, commitsAheadIn, isBackendPath, outsideSubmodules, recordTask } from './record';
 import { activeRun, createRun, emit, finish, listRuns, markOrphans, readLog, readRun, subscribe, updateRun } from './runs';
 import { findTask } from './detail';
 
@@ -87,6 +87,11 @@ describe('submodule-aware record helpers', () => {
   it('recognises backend files and the backend submodule pointer, nothing else', () => {
     expect(['backend', 'backend/src/a.ts'].every(isBackendPath)).toBe(true);
     expect(['backend-notes.md', 'dev-center/backend/x', 'docs/a.md'].some(isBackendPath)).toBe(false);
+  });
+  it('drops top-level paths that belong to a submodule, so backend changes are judged inside the backend repo', () => {
+    const files = ['backend', 'backend/src/a.ts', 'backend-notes.md', 'docs/a.md', 'dev-center/x'];
+    expect(outsideSubmodules(files, ['backend', 'dev-center'])).toEqual(['backend-notes.md', 'docs/a.md']);
+    expect(outsideSubmodules(files, [])).toEqual(files);
   });
   it('sums commits ahead of main over several repos and ignores repos that cannot answer', async () => {
     const mk = (commits: number) => {
