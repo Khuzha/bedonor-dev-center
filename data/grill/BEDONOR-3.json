@@ -1,0 +1,29 @@
+{
+  "sessionId": "4a92eb8c-1920-4e7c-a60b-e98fc222413c",
+  "status": "asking",
+  "current": {
+    "type": "question",
+    "id": "folder-scheme",
+    "title": "How should the backend be organised once it has bounded contexts?",
+    "body": "Today `src/` is layer-first and flat by aggregate: `domain/user`, `application/usecases`, `infrastructure/...`. There is no bounded-context level. This task has to add one and set the folder scheme that ENG-16 (typed errors), ENG-17 (Unit of Work), ENG-20 (hashing port) and every later slice build on.\n\nOptions:\n- **Context-first modular monolith.** `src/<context>/{domain,application,infrastructure}`, plus `src/shared/` for the base types, the identifier factory, the Unit of Work and the config. The Dependency Rule applies inside each context. Contexts talk through each other's public API or domain events and never import each other's internals. Each context has its own Nest module, so it can be split into a service later.\n- **Layer-first with context subfolders.** Keep `domain/`, `application/` and `infrastructure/` at the top and add `<context>/` inside each. This is the smallest change from today. Context boundaries are weak, because one context's code is spread across three trees and nothing stops cross-imports.\n- **Separate deployables per context.** Microservices or Nest monorepo apps from day one. This is heavy for a solo team and a pilot.\n\nI recommend the first option. I would add ESLint boundary rules so the import restrictions are enforced, since backend/CLAUDE.md says no tool enforces them today.",
+    "options": [
+      {
+        "label": "Context-first modular monolith (Recommended)",
+        "description": "src/<context>/{domain,application,infrastructure} plus src/shared; Nest module per context; boundaries enforced by lint",
+        "recommended": true
+      },
+      {
+        "label": "Layer-first with context subfolders",
+        "description": "Keep the current layer trees and add <context>/ inside each; smallest migration, weakest boundaries"
+      },
+      {
+        "label": "Separate deployables per context",
+        "description": "Microservices or Nest monorepo apps from the start; highest cost, premature for the pilot"
+      }
+    ],
+    "allowOther": true
+  },
+  "summary": null,
+  "history": [],
+  "error": null
+}

@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    include: ['src/**/*.spec.ts'],
+    include: ['src/**/*.spec.{ts,tsx}'],
     env: { DEVCENTER_DATA_DIR: `${process.env.TMPDIR ?? '/tmp'}/dev-center-test-data` },
     coverage: {
       provider: 'v8',

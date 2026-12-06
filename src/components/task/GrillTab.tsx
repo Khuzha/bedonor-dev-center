@@ -4,6 +4,7 @@ import Alert from '@mui/material/Alert';
 import Accordion from '@mui/material/Accordion';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import AccordionSummary from '@mui/material/AccordionSummary';
+import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -16,6 +17,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 
+import { Markdown } from './Markdown';
 import type { Api } from './useDetail';
 
 const OTHER = '__other__';
@@ -37,7 +39,11 @@ function QuestionCard({ api }: { api: Api }) {
     <Paper key={q.id} sx={{ p: 3 }}>
       <Typography variant="overline" color="primary">Question {grill.history.length + 1}</Typography>
       <Typography variant="h3" sx={{ my: 1 }}>{q.title}</Typography>
-      {q.body && <Typography sx={{ mb: 2, whiteSpace: 'pre-wrap' }} color="text.secondary">{q.body}</Typography>}
+      {q.body && (
+        <Box sx={{ mb: 2, color: 'text.secondary' }}>
+          <Markdown>{q.body}</Markdown>
+        </Box>
+      )}
       <RadioGroup value={choice} onChange={(e) => setChoice(e.target.value)} aria-label={q.title}>
         {q.options.map((o, i) => (
           <FormControlLabel
@@ -47,8 +53,8 @@ function QuestionCard({ api }: { api: Api }) {
             sx={{ alignItems: 'flex-start', mb: 1 }}
             label={
               <span>
-                <strong>{o.label}</strong>{o.recommended && i === 0 && <Chip size="small" color="primary" label="Recommended" sx={{ ml: 1 }} />}
-                <br /><span style={{ opacity: 0.8 }}>{o.description}</span>
+                <strong><Markdown inline>{o.label}</Markdown></strong>{o.recommended && i === 0 && <Chip size="small" color="primary" label="Recommended" sx={{ ml: 1 }} />}
+                <br /><span style={{ opacity: 0.8 }}><Markdown inline>{o.description}</Markdown></span>
               </span>
             }
           />
@@ -95,7 +101,9 @@ export function GrillTab({ api }: { api: Api }) {
       {grill.status === 'done' && (
         <Paper sx={{ p: 3 }}>
           <Typography variant="h3" sx={{ mb: 1 }}>Shared understanding</Typography>
-          <Typography sx={{ whiteSpace: 'pre-wrap', mb: 2 }}>{grill.summary}</Typography>
+          <Box sx={{ mb: 2 }}>
+            <Markdown>{grill.summary ?? ''}</Markdown>
+          </Box>
           <Button variant="contained" onClick={async () => setError(await post('grill', { action: 'confirm' }))}>Confirm shared understanding</Button>
         </Paper>
       )}
@@ -106,7 +114,10 @@ export function GrillTab({ api }: { api: Api }) {
           <AccordionDetails>
             <Stack spacing={1.5}>
               {grill.history.map((h) => (
-                <div key={h.question.id}><strong>{h.question.title}</strong><br />{h.answer}</div>
+                <Box key={h.question.id}>
+                  <strong><Markdown inline>{h.question.title}</Markdown></strong>
+                  <Markdown>{h.answer}</Markdown>
+                </Box>
               ))}
             </Stack>
           </AccordionDetails>
